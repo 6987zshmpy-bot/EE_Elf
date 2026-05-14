@@ -1,0 +1,67 @@
+# SM1 V1 — Power Tree (declared)
+# This is the *intended* power tree. The tool cross-checks it against the
+# parsed netlist and reports mismatches.
+#
+# Each rail has:
+#   source: refdes of the IC that produces the rail (or "external" for VBUS/VBAT)
+#   voltage: nominal volts
+#   max_current: rail capability (A)
+#   consumers: list of refdes that draw from this rail
+#
+# Values below are placeholders — to be filled when SM1 schematic is parsed.
+
+rails:
+  - name: VBUS
+    source: external           # USB-C input
+    voltage: 5.0
+    max_current: 0.5
+    consumers:
+      - U1   # nPM1300 VBUS input
+
+  - name: VBAT
+    source: BT1                # LiPo cell
+    voltage: 3.7               # nominal
+    voltage_range: [3.0, 4.2]
+    max_current: 1.0
+    consumers:
+      - U1   # nPM1300 VBAT
+
+  - name: VSYS
+    source: U1
+    voltage: 3.7
+    max_current: 0.5
+    consumers:
+      - U1_internal
+
+  - name: VBUCK1
+    source: U1
+    voltage: 3.3
+    max_current: 0.2
+    consumers:
+      - U2   # nRF54L15
+      - U5   # IMU VDDIO
+
+  - name: VBUCK2
+    source: U1
+    voltage: 1.8
+    max_current: 0.2
+    consumers:
+      - U5   # IMU VDD-core
+
+  - name: VLDO1
+    source: U1
+    voltage: 1.8
+    max_current: 0.05
+    consumers:
+      - U3   # MAX30001 AVDD (own low-noise rail)
+
+  - name: VLDO2
+    source: U1
+    voltage: 3.3
+    max_current: 0.05
+    consumers:
+      - U4   # SX1262 (review whether shared or own rail)
+
+# Cross-cutting: rails that MUST be on their own LDO (no sharing with switching).
+analog_rails:
+  - VLDO1   # MAX30001 AVDD — must not share with digital switching rail

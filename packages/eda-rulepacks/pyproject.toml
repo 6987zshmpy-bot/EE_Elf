@@ -1,0 +1,16 @@
+[project]
+name = "eda-rulepacks"
+version = "0.0.1"
+description = "Curated YAML rule packs per IC — datasheet-derived validation rules."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+authors = [{ name = "Niklas Hinz" }]
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["data"]

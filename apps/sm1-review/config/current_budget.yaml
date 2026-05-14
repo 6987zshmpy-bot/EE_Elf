@@ -1,0 +1,40 @@
+# SM1 V1 — Current Budget per consumer per rail
+# Used by eda-analysis to verify Σ(I_peak) ≤ rail.max_current.
+#
+# For each consumer-on-rail entry:
+#   typ_ma: typical average current
+#   peak_ma: worst-case peak (e.g. BLE TX, LoRa TX, ADC sample)
+#   peak_duration_us: how long the peak lasts (informs PDN target impedance)
+#
+# Placeholders below — refine with datasheet values + measurements.
+
+consumers:
+  U2_VBUCK1:    # nRF54L15 on 3.3V Buck
+    typ_ma: 3
+    peak_ma: 25         # BLE TX 0dBm with DC/DC
+    peak_duration_us: 1000
+
+  U2_idle:      # nRF54L15 sleep
+    typ_ma: 0.005
+    peak_ma: 0.005
+
+  U5_VBUCK1:    # IMU VDDIO
+    typ_ma: 0.5
+    peak_ma: 1
+
+  U5_VBUCK2:    # IMU VDD-core
+    typ_ma: 0.5
+    peak_ma: 1.5
+
+  U3_VLDO1:     # MAX30001 AVDD
+    typ_ma: 0.3
+    peak_ma: 0.5
+
+  U3_DVDD:      # MAX30001 digital
+    typ_ma: 0.1
+    peak_ma: 0.2
+
+  U4_VLDO2:     # SX1262 — high TX peak!
+    typ_ma: 5             # RX
+    peak_ma: 120          # +22 dBm TX
+    peak_duration_us: 20000   # LoRa packet length-dependent

@@ -1,0 +1,51 @@
+# SM1 V1 — project configuration for somatric-eda
+# Placeholder values: filled in during Phase 0/1 when the parser ingests the real Fusion 360 project.
+
+project:
+  name: SM1 V1
+  description: Somatric mouthguard mainboard — first generation.
+  hardware_iteration: V1
+
+# Path to the Fusion 360 Electronics project (absolute or relative to repo root).
+# This is the .sch / .brd file pair plus any library overrides.
+sources:
+  schematic: "../../../Hardware/SM1_V1/SM1.sch"
+  board: "../../../Hardware/SM1_V1/SM1.brd"
+  bom: "../../../Hardware/SM1_V1/SM1_BOM.csv"
+
+# Which rule packs to apply. Tool auto-detects ICs from BOM, but explicit
+# enumeration locks the review to a deterministic set.
+rule_packs:
+  - nordic_npm1300
+  - nordic_nrf54l15
+  # Phase 2 onwards:
+  # - semtech_sx1262
+  # - maxim_max30001
+  # - st_lsm6dsv
+  # - ti_opa320
+
+# Cross-cutting analyses to run.
+analyses:
+  power_tree: true
+  decoupling_sufficiency: true
+  i_o_levels: true
+  bus_topology: true
+  pin_usage: true
+  power_sequencing: true
+  patient_safety: true   # SM1 has direct body-contact electrodes
+  bom_lifecycle: false   # Phase 2 — needs Octopart API key
+
+# Simulation toggles. Disabled in Phase 1 (static rules first).
+simulations:
+  ldo_startup: false
+  buck_stability: false
+  afe_bode: false
+  pvdf_charge_amp: false
+  pdn_impedance: false
+  rf_matching: false
+
+# Report output configuration.
+report:
+  format: markdown        # markdown | pdf | junit | all
+  output_dir: ../reports
+  priority_filter: all    # all | hoch+ | kritisch

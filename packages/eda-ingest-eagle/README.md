@@ -1,0 +1,7 @@
+# eda-ingest-eagle
+
+Fusion 360 / Eagle .sch and .brd XML parser.
+
+Part of the [somatric-eda](../../README.md) monorepo.
+
+Status: skeleton — see [`docs/specs/2026-05-14-somatric-eda-design.md`](../../docs/specs/2026-05-14-somatric-eda-design.md).
