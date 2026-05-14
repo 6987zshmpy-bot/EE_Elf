@@ -13,6 +13,9 @@ dependencies = [
     "eda-ingest-eagle",
 ]
 
+[project.scripts]
+eda = "eda_cli.main:cli"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
