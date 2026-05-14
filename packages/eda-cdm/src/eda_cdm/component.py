@@ -6,7 +6,7 @@ A Pin represents one physical connection of a component to a net.
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Pin(BaseModel):
@@ -39,3 +39,14 @@ class Component(BaseModel):
     value: str | None = None
     pins: dict[str, Pin] = Field(default_factory=dict)
     attributes: dict[str, str] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _pin_keys_match(self) -> Component:
+        for key, pin in self.pins.items():
+            if pin.name != key:
+                msg = (
+                    f"pins key {key!r} does not match pin name {pin.name!r}"
+                    f" for component {self.refdes!r}"
+                )
+                raise ValueError(msg)
+        return self

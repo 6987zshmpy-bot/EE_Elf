@@ -53,3 +53,12 @@ def test_component_rejects_unknown_field() -> None:
 def test_component_refdes_required() -> None:
     with pytest.raises(ValidationError):
         Component(package="QFN48")  # type: ignore[call-arg]
+
+
+def test_component_pin_key_must_match_name() -> None:
+    with pytest.raises(ValidationError):
+        Component(
+            refdes="U1",
+            package="QFN48",
+            pins={"VDD": Pin(name="GND", net="X")},
+        )
