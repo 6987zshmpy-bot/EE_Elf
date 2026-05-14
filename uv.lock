@@ -206,6 +206,12 @@ requires-dist = [
 name = "eda-ingest-eagle"
 version = "0.0.1"
 source = { editable = "packages/eda-ingest-eagle" }
+dependencies = [
+    { name = "eda-cdm" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "eda-cdm", editable = "packages/eda-cdm" }]
 
 [[package]]
 name = "eda-reporting"
