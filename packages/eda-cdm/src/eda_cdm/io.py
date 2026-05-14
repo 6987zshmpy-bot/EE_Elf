@@ -40,3 +40,33 @@ def save_design(design: Design, path: Path) -> None:
             default_flow_style=False,
             allow_unicode=True,
         )
+
+
+from eda_cdm.project import ProjectConfig, ProjectSources
+
+
+def load_project_config(path: Path) -> ProjectConfig:
+    """Load a ``project.yaml`` file and resolve source paths.
+
+    Paths under ``sources`` are resolved relative to the directory of
+    ``path`` and returned absolute. This means consumers (CLI, ingest
+    pipeline) can pass any cwd; paths stay consistent.
+
+    Raises:
+        FileNotFoundError: if ``path`` does not exist.
+        pydantic.ValidationError: if YAML does not match the schema.
+    """
+    if not path.exists():
+        msg = f"Project config not found: {path}"
+        raise FileNotFoundError(msg)
+    with path.open(encoding="utf-8") as fh:
+        raw = yaml.safe_load(fh)
+
+    cfg = ProjectConfig.model_validate(raw)
+    base = path.parent.resolve()
+    resolved_sources = ProjectSources(
+        schematic=(base / cfg.sources.schematic).resolve(),
+        board=(base / cfg.sources.board).resolve(),
+        bom=(base / cfg.sources.bom).resolve(),
+    )
+    return cfg.model_copy(update={"sources": resolved_sources})

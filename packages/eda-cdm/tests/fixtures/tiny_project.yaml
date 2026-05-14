@@ -1,0 +1,16 @@
+project:
+  name: Tiny Project
+  description: Fixture project
+  hardware_iteration: V1
+sources:
+  schematic: ./sch/tiny.sch
+  board: ./sch/tiny.brd
+  bom: ./bom/tiny.csv
+rule_packs:
+  - nordic_npm1300
+analyses:
+  power_tree: true
+  decoupling_sufficiency: true
+simulations: {}
+report:
+  format: markdown
