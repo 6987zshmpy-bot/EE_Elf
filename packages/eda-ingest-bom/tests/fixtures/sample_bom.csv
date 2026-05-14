@@ -1,0 +1,4 @@
+Reference,MPN,Value,Package,Manufacturer,Tolerance,VoltageRating,Dielectric,DNP
+U1,NRF54L15,nRF54L15,QFN48,Nordic,,,,No
+C1,CL05A106MQ5NUNC,10uF,0402,Samsung,20%,10V,X5R,No
+C2,GRM155R71H103KA88D,10nF,0402,Murata,10%,50V,X7R,Yes
