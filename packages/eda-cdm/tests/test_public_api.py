@@ -2,7 +2,7 @@
 
 
 def test_top_level_imports() -> None:
-    from eda_cdm import (
+    from eda_cdm import (  # noqa: PLC0415
         Component,
         CurrentBudgetEntry,
         Design,

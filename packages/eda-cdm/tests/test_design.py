@@ -1,12 +1,12 @@
 """Tests for eda_cdm.design."""
-import pytest
-from pydantic import ValidationError
 
+import pytest
 from eda_cdm.component import Component, Pin
 from eda_cdm.design import Design
 from eda_cdm.net import Net, NetRole, PinRef
 from eda_cdm.power import CurrentBudgetEntry, PowerDomain
 from eda_cdm.project import ProjectMeta
+from pydantic import ValidationError
 
 
 def _meta() -> ProjectMeta:

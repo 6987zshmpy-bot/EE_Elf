@@ -1,8 +1,8 @@
 """Tests for eda_cdm.component."""
-import pytest
-from pydantic import ValidationError
 
+import pytest
 from eda_cdm.component import Component, Pin
+from pydantic import ValidationError
 
 
 def test_pin_minimal() -> None:

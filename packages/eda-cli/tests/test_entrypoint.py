@@ -1,4 +1,5 @@
 """Verify the `eda` console script is installed and runs."""
+
 import subprocess
 import sys
 

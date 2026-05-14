@@ -1,8 +1,8 @@
 """End-to-end test for eda_ingest_eagle.schematic.parse_schematic."""
+
 from pathlib import Path
 
 import pytest
-
 from eda_ingest_eagle.schematic import parse_schematic
 
 FIXTURES = Path(__file__).parent / "fixtures"

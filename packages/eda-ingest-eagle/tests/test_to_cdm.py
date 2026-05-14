@@ -1,8 +1,8 @@
 """Tests for eda_ingest_eagle.to_cdm — Eagle → CDM bridge."""
+
 from pathlib import Path
 
 import pytest
-
 from eda_cdm import Component, Net
 from eda_ingest_eagle import parse_schematic, to_cdm
 
@@ -39,7 +39,7 @@ def test_bridge_handles_missing_mpn_attribute() -> None:
 
 def test_bridge_raises_on_unknown_device() -> None:
     """Bridge should raise if a part references a device with no connects."""
-    from eda_ingest_eagle.types import EaglePart, EagleSchematic
+    from eda_ingest_eagle.types import EaglePart, EagleSchematic  # noqa: PLC0415
 
     sch = EagleSchematic(
         parts=(EaglePart(name="U1", library="x", deviceset="Y", device="Z"),),

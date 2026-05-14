@@ -1,4 +1,5 @@
 """Smoke test — verifies rule-pack data directory exists."""
+
 from pathlib import Path
 
 

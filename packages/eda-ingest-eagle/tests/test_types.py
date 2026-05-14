@@ -1,7 +1,6 @@
 """Tests for eda_ingest_eagle.types."""
-import pytest
-from pydantic import ValidationError
 
+import pytest
 from eda_ingest_eagle.types import (
     EagleConnect,
     EagleNet,
@@ -9,6 +8,7 @@ from eda_ingest_eagle.types import (
     EaglePinRef,
     EagleSchematic,
 )
+from pydantic import ValidationError
 
 
 def test_part_minimal() -> None:

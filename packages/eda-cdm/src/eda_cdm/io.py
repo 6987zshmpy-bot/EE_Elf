@@ -8,6 +8,7 @@ from typing import cast
 import yaml
 
 from eda_cdm.design import Design
+from eda_cdm.project import ProjectConfig, ProjectSources
 
 
 def load_design(path: Path) -> Design:
@@ -40,9 +41,6 @@ def save_design(design: Design, path: Path) -> None:
             default_flow_style=False,
             allow_unicode=True,
         )
-
-
-from eda_cdm.project import ProjectConfig, ProjectSources
 
 
 def load_project_config(path: Path) -> ProjectConfig:

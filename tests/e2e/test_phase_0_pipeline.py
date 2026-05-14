@@ -1,4 +1,5 @@
 """End-to-end test: tiny fixture project → CLI invocation → loaded Design."""
+
 from pathlib import Path
 from textwrap import dedent
 
@@ -7,12 +8,8 @@ from eda_cdm import load_design
 from eda_cli.main import cli
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-EAGLE_FIXTURE = (
-    REPO_ROOT / "packages" / "eda-ingest-eagle" / "tests" / "fixtures" / "tiny.sch"
-)
-BOM_FIXTURE = (
-    REPO_ROOT / "packages" / "eda-ingest-bom" / "tests" / "fixtures" / "sample_bom.csv"
-)
+EAGLE_FIXTURE = REPO_ROOT / "packages" / "eda-ingest-eagle" / "tests" / "fixtures" / "tiny.sch"
+BOM_FIXTURE = REPO_ROOT / "packages" / "eda-ingest-bom" / "tests" / "fixtures" / "sample_bom.csv"
 
 
 def test_full_pipeline_against_fixtures(tmp_path: Path) -> None:

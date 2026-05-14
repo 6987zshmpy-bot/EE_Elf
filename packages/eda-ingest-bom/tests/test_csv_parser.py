@@ -1,8 +1,8 @@
 """Tests for eda_ingest_bom.csv_parser."""
+
 from pathlib import Path
 
 import pytest
-
 from eda_ingest_bom.csv_parser import parse_csv
 from eda_ingest_bom.types import BomRow
 

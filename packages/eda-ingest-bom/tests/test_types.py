@@ -1,8 +1,8 @@
 """Tests for eda_ingest_bom.types."""
-import pytest
-from pydantic import ValidationError
 
+import pytest
 from eda_ingest_bom.types import BomRow
+from pydantic import ValidationError
 
 
 def test_bomrow_minimal() -> None:

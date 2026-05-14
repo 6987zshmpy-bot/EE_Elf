@@ -1,10 +1,10 @@
 """End-to-end test for `eda ingest`."""
+
 from pathlib import Path
 from textwrap import dedent
 
 import yaml
 from click.testing import CliRunner
-
 from eda_cdm import Design, load_design
 from eda_cli.main import cli
 

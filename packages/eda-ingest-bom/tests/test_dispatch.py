@@ -1,8 +1,8 @@
 """Tests for eda_ingest_bom.dispatch."""
+
 from pathlib import Path
 
 import pytest
-
 from eda_ingest_bom import parse_bom
 
 FIXTURES = Path(__file__).parent / "fixtures"

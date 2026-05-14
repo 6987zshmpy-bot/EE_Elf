@@ -15,7 +15,7 @@ def cli() -> None:
 
 def _register_commands() -> None:
     """Attach subcommands. Separate function so tests can re-import cleanly."""
-    from eda_cli.commands.ingest import ingest
+    from eda_cli.commands.ingest import ingest  # noqa: PLC0415
 
     cli.add_command(ingest)
 

@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import click
-
 from eda_cdm import Design, load_project_config, save_design
 from eda_ingest_bom import parse_bom
 from eda_ingest_eagle import parse_schematic, to_cdm

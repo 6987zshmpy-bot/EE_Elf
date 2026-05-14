@@ -1,4 +1,5 @@
 """Tests for eda_ingest_eagle.nets."""
+
 from pathlib import Path
 from xml.etree import ElementTree as ET
 

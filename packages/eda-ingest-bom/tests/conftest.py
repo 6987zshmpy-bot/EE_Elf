@@ -1,4 +1,5 @@
 """Shared fixtures for eda-ingest-bom tests."""
+
 from pathlib import Path
 
 import openpyxl

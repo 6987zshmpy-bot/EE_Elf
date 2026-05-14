@@ -1,8 +1,8 @@
 """Tests for eda_cdm.net."""
-import pytest
-from pydantic import ValidationError
 
+import pytest
 from eda_cdm.net import Net, NetRole, PinRef
+from pydantic import ValidationError
 
 
 def test_pinref_minimal() -> None:

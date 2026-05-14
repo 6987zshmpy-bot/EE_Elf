@@ -1,6 +1,6 @@
 """Tests for eda_cli.main."""
-from click.testing import CliRunner
 
+from click.testing import CliRunner
 from eda_cli.main import cli
 
 

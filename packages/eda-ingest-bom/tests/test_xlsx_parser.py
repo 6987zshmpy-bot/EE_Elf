@@ -1,8 +1,8 @@
 """Tests for eda_ingest_bom.xlsx_parser."""
+
 from pathlib import Path
 
 import pytest
-
 from eda_ingest_bom.xlsx_parser import parse_xlsx
 
 

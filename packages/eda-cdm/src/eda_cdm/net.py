@@ -6,12 +6,12 @@ A PinRef points to a specific (component, pin) pair on a net.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict
 
 
-class NetRole(str, Enum):
+class NetRole(StrEnum):
     """High-level role classification for a net.
 
     Inferred during analysis from naming conventions and consumer/source

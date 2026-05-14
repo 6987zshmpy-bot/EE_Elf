@@ -1,13 +1,13 @@
 """Tests for eda_cdm.io — YAML serialization round-trip."""
+
 from pathlib import Path
 
 import pytest
-
 from eda_cdm.component import Component, Pin
 from eda_cdm.design import Design
-from eda_cdm.io import load_design, save_design
+from eda_cdm.io import load_design, load_project_config, save_design
 from eda_cdm.net import Net, NetRole
-from eda_cdm.project import ProjectMeta
+from eda_cdm.project import ProjectConfig, ProjectMeta
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -43,10 +43,6 @@ def test_round_trip(tmp_path: Path) -> None:
 def test_load_missing_file(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         load_design(tmp_path / "nonexistent.yaml")
-
-
-from eda_cdm.io import load_project_config
-from eda_cdm.project import ProjectConfig
 
 
 def test_load_project_config() -> None:

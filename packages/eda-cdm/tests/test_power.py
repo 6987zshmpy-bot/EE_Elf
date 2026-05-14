@@ -1,8 +1,8 @@
 """Tests for eda_cdm.power."""
-import pytest
-from pydantic import ValidationError
 
+import pytest
 from eda_cdm.power import CurrentBudgetEntry, PowerDomain
+from pydantic import ValidationError
 
 
 def test_power_domain_minimal() -> None:

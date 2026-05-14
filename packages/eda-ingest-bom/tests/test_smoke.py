@@ -1,4 +1,5 @@
 """Smoke test — verifies package imports."""
+
 import eda_ingest_bom
 
 
