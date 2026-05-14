@@ -1,0 +1,41 @@
+project:
+  name: Tiny
+  description: Two-component fixture
+components:
+  U1:
+    refdes: U1
+    package: QFN48
+    mpn: NRF54L15
+    pins:
+      VDD:
+        name: VDD
+        net: 3V3
+      GND:
+        name: GND
+        net: GND
+  C1:
+    refdes: C1
+    package: "0402"
+    value: 100nF
+    pins:
+      "1":
+        name: "1"
+        net: 3V3
+      "2":
+        name: "2"
+        net: GND
+nets:
+  3V3:
+    name: 3V3
+    role: power
+    voltage_nominal: 3.3
+    pins:
+      - { refdes: U1, pin: VDD }
+      - { refdes: C1, pin: "1" }
+  GND:
+    name: GND
+    role: ground
+    voltage_nominal: 0.0
+    pins:
+      - { refdes: U1, pin: GND }
+      - { refdes: C1, pin: "2" }
