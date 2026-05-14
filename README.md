@@ -86,6 +86,16 @@ uv run pytest -ra
 neben jeder Datei ein Metadaten-File `._foo` an, was wheel-Installs (`RECORD`-Check)
 fehlschlagen lässt. venv außerhalb der SSD löst das.
 
+## Usage (Phase 0)
+
+```bash
+# Ingest a project — parses Fusion 360 .sch + BOM, emits normalized design.yaml
+make sync
+uv run eda ingest apps/sm1-review/config/project.yaml --out apps/sm1-review/reports/design.yaml
+```
+
+The `design.yaml` is the input for all future analyses (Phase 1+).
+
 ## Lizenz
 
 Proprietary · Somatric internal · do not redistribute.

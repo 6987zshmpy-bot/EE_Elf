@@ -1,7 +1,18 @@
 # eda-cli
 
-Command-line entrypoint.
+Command-line entrypoint for somatric-eda.
 
-Part of the [somatric-eda](../../README.md) monorepo.
+## Commands
 
-Status: skeleton — see [`docs/specs/2026-05-14-somatric-eda-design.md`](../../docs/specs/2026-05-14-somatric-eda-design.md).
+```
+eda --help
+eda ingest <project.yaml> [--out design.yaml]
+```
+
+## `eda ingest`
+
+Reads a `project.yaml`, parses the referenced Fusion 360 `.sch` + BOM,
+runs the Eagle → CDM bridge, enriches with BOM metadata, and writes a
+normalized `design.yaml` to `--out` (defaults to `<project-dir>/design.yaml`).
+
+## Part of [somatric-eda](../../README.md).

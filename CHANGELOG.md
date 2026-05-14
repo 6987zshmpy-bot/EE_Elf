@@ -7,15 +7,17 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Added
-- Initial monorepo scaffolding (uv workspace)
-- Design specification: `docs/specs/2026-05-14-somatric-eda-design.md`
-- Package skeletons for all 13 workspace members
-- README, LICENSE, .gitignore
-- Tooling config: ruff, pyright, pytest
+### Phase 0 — CDM + Ingest Foundation (complete)
 
-### Planned (Phase 0)
-- `eda-cdm` Pydantic schema
-- `eda-ingest-eagle` Fusion 360 XML parser
-- `eda-ingest-bom` CSV/XLSX parser
-- CI skeleton (lint / type / test)
+#### Added
+- `eda-cdm` — Pydantic models (Component, Pin, Net, NetRole, PinRef, PowerDomain, CurrentBudgetEntry, ProjectMeta, ProjectSources, ProjectConfig, Design) with YAML I/O.
+- `eda-ingest-bom` — CSV and XLSX BOM parsers with column-alias mapping.
+- `eda-ingest-eagle` — Fusion 360 / Eagle `.sch` XML parser and CDM bridge.
+- `eda-cli` — `click`-based CLI with `eda ingest` command.
+- End-to-end pipeline: `eda ingest project.yaml` produces `design.yaml`.
+
+#### Tooling
+- Initial monorepo scaffolding (uv workspace)
+- Package skeletons for all 13 workspace members
+- CI workflow (lint + format + type-check + pytest)
+- Makefile that handles UV_PROJECT_ENVIRONMENT outside the exFAT SSD
